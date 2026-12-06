@@ -1,0 +1,15 @@
+{
+  "base_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "category": "type_coercion_validation",
+  "difficulty": "medium",
+  "leaked_symbols_removed": [
+    "_SUFFIX"
+  ],
+  "mode": "ablation",
+  "problem_statement": "### Narrow output mangles long text\n\nDescriptions printed by the CLI are passed through untouched, so anything longer\nthan the configured budget wraps or collides with the next column.\n\nAdd a `shorten(text, limit, suffix='...')` helper in `src/click/shorten_text.py`:\n\n- when `limit` is smaller than the suffix, return only the first `limit`\n  characters of `text`;\n- when `text` already fits in `limit`, return it unchanged;\n- otherwise cut the text so the result plus the suffix is exactly `limit`\n  characters wide.\n\nAdd tests covering exact fits, the degenerate widths, and a custom suffix.\n",
+  "repo_name": "pallets/click",
+  "target_files": [
+    "src/click/shorten_text.py"
+  ],
+  "task_id": "click_ablation_shorten_text"
+}

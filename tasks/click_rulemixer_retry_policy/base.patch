@@ -1,0 +1,14 @@
+diff --git a/src/click/retry_policy.py b/src/click/retry_policy.py
+new file mode 100644
+index 0000000..d3820ad
+--- /dev/null
++++ b/src/click/retry_policy.py
+@@ -0,0 +1,8 @@
++"""Helpers for resolving a setting from a precedence chain."""
++
++_FALLBACK = 3
++
++
++def resolve_retries(cli_value, env_value, config_value, default=_FALLBACK):
++    """Return the first source that is set, falling back to ``default``."""
++    raise NotImplementedError('resolve_retries')

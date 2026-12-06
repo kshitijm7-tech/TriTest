@@ -1,0 +1,14 @@
+diff --git a/src/click/abbreviate_text.py b/src/click/abbreviate_text.py
+index c850562..86e7a63 100644
+--- a/src/click/abbreviate_text.py
++++ b/src/click/abbreviate_text.py
+@@ -5,4 +5,8 @@ _SUFFIX = '~'
+ 
+ def abbreviate(text, limit, suffix=_SUFFIX):
+     """Shorten ``text`` to at most ``limit`` characters."""
+-    raise NotImplementedError('abbreviate')
++    if limit < len(suffix):
++        return text[:limit]
++    if len(text) <= limit:
++        return text
++    return text[: limit - len(suffix)] + suffix

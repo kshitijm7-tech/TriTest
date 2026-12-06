@@ -1,0 +1,14 @@
+diff --git a/src/click/shorten_text.py b/src/click/shorten_text.py
+new file mode 100644
+index 0000000..5ac625f
+--- /dev/null
++++ b/src/click/shorten_text.py
+@@ -0,0 +1,8 @@
++"""Helpers for shortening text to a character budget."""
++
++_SUFFIX = '...'
++
++
++def shorten(text, limit, suffix=_SUFFIX):
++    """Shorten ``text`` to at most ``limit`` characters."""
++    raise NotImplementedError('shorten')

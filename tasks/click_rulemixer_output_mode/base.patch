@@ -1,0 +1,14 @@
+diff --git a/src/click/output_mode.py b/src/click/output_mode.py
+new file mode 100644
+index 0000000..1c4e678
+--- /dev/null
++++ b/src/click/output_mode.py
+@@ -0,0 +1,8 @@
++"""Helpers for resolving a setting from a precedence chain."""
++
++_FALLBACK = 'text'
++
++
++def resolve_output_mode(cli_value, env_value, config_value, default=_FALLBACK):
++    """Return the first source that is set, falling back to ``default``."""
++    raise NotImplementedError('resolve_output_mode')

@@ -1,0 +1,21 @@
+diff --git a/src/click/width.py b/src/click/width.py
+index 9177a88..cdd2d62 100644
+--- a/src/click/width.py
++++ b/src/click/width.py
+@@ -6,5 +6,14 @@ _ELLIPSIS = "..."
+ 
+ 
+ def truncate_visible(text: str, width: int, ellipsis: str = _ELLIPSIS) -> str:
+-    """Return ``text`` shortened to at most ``width`` characters."""
+-    raise NotImplementedError("truncate_visible")
++    """Return ``text`` shortened to at most ``width`` characters.
++
++    Text that already fits is returned unchanged. Otherwise it is cut so the
++    result plus ``ellipsis`` occupies exactly ``width`` characters. When the
++    ellipsis is wider than ``width`` the text is simply clipped.
++    """
++    if width < len(ellipsis):
++        return text[:width]
++    if len(text) <= width:
++        return text
++    return text[: width - len(ellipsis)] + ellipsis

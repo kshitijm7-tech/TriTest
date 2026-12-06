@@ -1,0 +1,15 @@
+diff --git a/src/click/bounded_int.py b/src/click/bounded_int.py
+index 4fc9955..e43c698 100644
+--- a/src/click/bounded_int.py
++++ b/src/click/bounded_int.py
+@@ -6,4 +6,9 @@ _MAXIMUM = 100
+ 
+ def parse_bounded_int(value, minimum=_MINIMUM, maximum=_MAXIMUM):
+     """Return ``value`` as an int, or raise ``ValueError`` outside the range."""
+-    raise NotImplementedError('parse_bounded_int')
++    number = int(value)
++    if number < minimum:
++        raise ValueError(f"{value} is below the minimum of {minimum}")
++    if number > maximum:
++        raise ValueError(f"{value} is above the maximum of {maximum}")
++    return number

@@ -1,0 +1,16 @@
+{
+  "base_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "category": "error_handling_edge_cases",
+  "difficulty": "medium",
+  "leaked_symbols_removed": [
+    "_MINIMUM",
+    "_MAXIMUM"
+  ],
+  "mode": "timemachine",
+  "problem_statement": "### Numeric options accept out-of-range values\n\nOptions that take a number are happily accepted even when the value cannot be\nused, and the failure shows up much later as a confusing traceback.\n\nAdd a `parse_range(value, minimum=0, maximum=10)` helper in\n`src/click/range_int.py` that converts `value` with `int()` and validates it:\n\n- values below `minimum` raise `ValueError` with the message\n  `\"<value> is below the minimum of <minimum>\"`;\n- values above `maximum` raise `ValueError` with the message\n  `\"<value> is above the maximum of <maximum>\"`;\n- everything else is returned as an `int`.\n\nCover both boundaries and both failure paths in tests.\n",
+  "repo_name": "pallets/click",
+  "target_files": [
+    "src/click/range_int.py"
+  ],
+  "task_id": "click_timemachine_range_int"
+}

@@ -1,0 +1,15 @@
+diff --git a/src/click/range_int.py b/src/click/range_int.py
+index aeec2f2..02df966 100644
+--- a/src/click/range_int.py
++++ b/src/click/range_int.py
+@@ -6,4 +6,9 @@ _MAXIMUM = 10
+ 
+ def parse_range(value, minimum=_MINIMUM, maximum=_MAXIMUM):
+     """Return ``value`` as an int, or raise ``ValueError`` outside the range."""
+-    raise NotImplementedError('parse_range')
++    number = int(value)
++    if number < minimum:
++        raise ValueError(f"{value} is below the minimum of {minimum}")
++    if number > maximum:
++        raise ValueError(f"{value} is above the maximum of {maximum}")
++    return number

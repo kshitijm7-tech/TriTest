@@ -1,0 +1,16 @@
+diff --git a/src/click/retry_policy.py b/src/click/retry_policy.py
+index d3820ad..1569ed2 100644
+--- a/src/click/retry_policy.py
++++ b/src/click/retry_policy.py
+@@ -5,4 +5,10 @@ _FALLBACK = 3
+ 
+ def resolve_retries(cli_value, env_value, config_value, default=_FALLBACK):
+     """Return the first source that is set, falling back to ``default``."""
+-    raise NotImplementedError('resolve_retries')
++    if cli_value is not None:
++        return cli_value
++    if env_value is not None:
++        return env_value
++    if config_value is not None:
++        return config_value
++    return default

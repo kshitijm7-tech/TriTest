@@ -1,0 +1,39 @@
+diff --git a/tests/test_range_int.py b/tests/test_range_int.py
+new file mode 100644
+index 0000000..dba9673
+--- /dev/null
++++ b/tests/test_range_int.py
+@@ -0,0 +1,33 @@
++import pytest
++
++from click.range_int import parse_range
++
++
++def test_parse_range_accepts_values_inside_the_range():
++    assert parse_range('9') == 9
++    assert parse_range('10', 9, 20) == 10
++
++
++def test_parse_range_accepts_the_boundaries():
++    assert parse_range('0') == 0
++    assert parse_range('10') == 10
++
++
++def test_parse_range_rejects_values_below_the_minimum():
++    with pytest.raises(ValueError) as excinfo:
++        parse_range('-1')
++    assert str(excinfo.value) == '-1 is below the minimum of 0'
++
++    with pytest.raises(ValueError) as excinfo:
++        parse_range('8', 9, 20)
++    assert str(excinfo.value) == '8 is below the minimum of 9'
++
++
++def test_parse_range_rejects_values_above_the_maximum():
++    with pytest.raises(ValueError) as excinfo:
++        parse_range('11')
++    assert str(excinfo.value) == '11 is above the maximum of 10'
++
++    with pytest.raises(ValueError) as excinfo:
++        parse_range('21', 9, 20)
++    assert str(excinfo.value) == '21 is above the maximum of 20'

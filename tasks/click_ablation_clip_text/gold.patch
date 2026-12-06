@@ -1,0 +1,14 @@
+diff --git a/src/click/clip_text.py b/src/click/clip_text.py
+index fd906ed..4e3f9e3 100644
+--- a/src/click/clip_text.py
++++ b/src/click/clip_text.py
+@@ -5,4 +5,8 @@ _SUFFIX = '..'
+ 
+ def clip(text, limit, suffix=_SUFFIX):
+     """Shorten ``text`` to at most ``limit`` characters."""
+-    raise NotImplementedError('clip')
++    if limit < len(suffix):
++        return text[:limit]
++    if len(text) <= limit:
++        return text
++    return text[: limit - len(suffix)] + suffix

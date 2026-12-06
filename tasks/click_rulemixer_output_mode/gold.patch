@@ -1,0 +1,16 @@
+diff --git a/src/click/output_mode.py b/src/click/output_mode.py
+index 1c4e678..e6841e8 100644
+--- a/src/click/output_mode.py
++++ b/src/click/output_mode.py
+@@ -5,4 +5,10 @@ _FALLBACK = 'text'
+ 
+ def resolve_output_mode(cli_value, env_value, config_value, default=_FALLBACK):
+     """Return the first source that is set, falling back to ``default``."""
+-    raise NotImplementedError('resolve_output_mode')
++    if cli_value is not None:
++        return cli_value
++    if env_value is not None:
++        return env_value
++    if config_value is not None:
++        return config_value
++    return default

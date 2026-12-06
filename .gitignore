@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Environments
+.venv/
+venv/
+env/
+.env
+.dev.vars
+
+# Test / verification caches
+.pytest_cache/
+.mutmut-cache/
+.coverage
+coverage.xml
+htmlcov/
+.hypothesis/
+
+# Reference checkouts cloned by the CLI (python -m src.cli seed-demo / generate)
+repos/click/
+
+# Verification artifacts (task bundles under tasks/ are committed on purpose)
+reports/*
+!reports/.gitkeep
+*.log
+
+# Tool / editor state
+.freebuff/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

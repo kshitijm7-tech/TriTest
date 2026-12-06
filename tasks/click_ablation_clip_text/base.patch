@@ -1,0 +1,14 @@
+diff --git a/src/click/clip_text.py b/src/click/clip_text.py
+new file mode 100644
+index 0000000..fd906ed
+--- /dev/null
++++ b/src/click/clip_text.py
+@@ -0,0 +1,8 @@
++"""Helpers for shortening text to a character budget."""
++
++_SUFFIX = '..'
++
++
++def clip(text, limit, suffix=_SUFFIX):
++    """Shorten ``text`` to at most ``limit`` characters."""
++    raise NotImplementedError('clip')

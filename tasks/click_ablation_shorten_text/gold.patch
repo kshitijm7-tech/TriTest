@@ -1,0 +1,14 @@
+diff --git a/src/click/shorten_text.py b/src/click/shorten_text.py
+index 5ac625f..f64e3d8 100644
+--- a/src/click/shorten_text.py
++++ b/src/click/shorten_text.py
+@@ -5,4 +5,8 @@ _SUFFIX = '...'
+ 
+ def shorten(text, limit, suffix=_SUFFIX):
+     """Shorten ``text`` to at most ``limit`` characters."""
+-    raise NotImplementedError('shorten')
++    if limit < len(suffix):
++        return text[:limit]
++    if len(text) <= limit:
++        return text
++    return text[: limit - len(suffix)] + suffix

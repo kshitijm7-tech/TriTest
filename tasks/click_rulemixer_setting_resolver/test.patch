@@ -1,0 +1,25 @@
+diff --git a/tests/test_setting_resolver.py b/tests/test_setting_resolver.py
+new file mode 100644
+index 0000000..3beb313
+--- /dev/null
++++ b/tests/test_setting_resolver.py
+@@ -0,0 +1,19 @@
++from click.setting_resolver import resolve_setting
++
++
++def test_resolve_setting_prefers_the_explicit_value():
++    assert resolve_setting("cli", "env", "cfg") == "cli"
++
++
++def test_resolve_setting_keeps_falsy_values():
++    assert resolve_setting("", "env", "cfg") == ""
++    assert resolve_setting(0, 1, 2) == 0
++
++
++def test_resolve_setting_falls_back_through_the_chain():
++    assert resolve_setting(None, "env", "cfg") == "env"
++    assert resolve_setting(None, None, "cfg") == "cfg"
++
++
++def test_resolve_setting_uses_the_default_last():
++    assert resolve_setting(None, None, None) == None

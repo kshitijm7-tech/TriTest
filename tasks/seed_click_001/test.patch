@@ -1,0 +1,35 @@
+diff --git a/tests/test_seed_width.py b/tests/test_seed_width.py
+new file mode 100644
+index 0000000..70f1c91
+--- /dev/null
++++ b/tests/test_seed_width.py
+@@ -0,0 +1,29 @@
++import pytest
++
++from click.width import truncate_visible
++
++
++@pytest.mark.parametrize(
++    ("text", "width", "expected"),
++    [
++        ("hello", 10, "hello"),  # already fits
++        ("hello", 5, "hello"),  # exactly fits
++        ("hello", 3, "..."),  # width equals the ellipsis width
++        ("hello", 2, "he"),  # width shorter than the ellipsis
++        ("hello", 0, ""),  # degenerate width
++        ("hello world", 8, "hello..."),
++        ("hello world", 6, "hel..."),
++        ("", 4, ""),
++    ],
++)
++def test_truncate_visible(text, width, expected):
++    assert truncate_visible(text, width) == expected
++
++
++def test_custom_ellipsis():
++    assert truncate_visible("hello world", 7, "..") == "hello.."
++    assert truncate_visible("hello", 1, "..") == "h"
++
++
++def test_default_ellipsis_is_three_dots():
++    assert truncate_visible("hello world", 8) == "hello..."

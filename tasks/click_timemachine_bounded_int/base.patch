@@ -1,0 +1,15 @@
+diff --git a/src/click/bounded_int.py b/src/click/bounded_int.py
+new file mode 100644
+index 0000000..4fc9955
+--- /dev/null
++++ b/src/click/bounded_int.py
+@@ -0,0 +1,9 @@
++"""Helpers for parsing integers that must stay inside a range."""
++
++_MINIMUM = 1
++_MAXIMUM = 100
++
++
++def parse_bounded_int(value, minimum=_MINIMUM, maximum=_MAXIMUM):
++    """Return ``value`` as an int, or raise ``ValueError`` outside the range."""
++    raise NotImplementedError('parse_bounded_int')

@@ -1,0 +1,15 @@
+diff --git a/src/click/range_int.py b/src/click/range_int.py
+new file mode 100644
+index 0000000..aeec2f2
+--- /dev/null
++++ b/src/click/range_int.py
+@@ -0,0 +1,9 @@
++"""Helpers for parsing integers that must stay inside a range."""
++
++_MINIMUM = 0
++_MAXIMUM = 10
++
++
++def parse_range(value, minimum=_MINIMUM, maximum=_MAXIMUM):
++    """Return ``value`` as an int, or raise ``ValueError`` outside the range."""
++    raise NotImplementedError('parse_range')

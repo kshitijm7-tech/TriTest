@@ -1,0 +1,39 @@
+diff --git a/tests/test_limit_int.py b/tests/test_limit_int.py
+new file mode 100644
+index 0000000..d9ac6b1
+--- /dev/null
++++ b/tests/test_limit_int.py
+@@ -0,0 +1,33 @@
++import pytest
++
++from click.limit_int import parse_limit
++
++
++def test_parse_limit_accepts_values_inside_the_range():
++    assert parse_limit('49') == 49
++    assert parse_limit('15', 14, 60) == 15
++
++
++def test_parse_limit_accepts_the_boundaries():
++    assert parse_limit('5') == 5
++    assert parse_limit('50') == 50
++
++
++def test_parse_limit_rejects_values_below_the_minimum():
++    with pytest.raises(ValueError) as excinfo:
++        parse_limit('4')
++    assert str(excinfo.value) == '4 is below the minimum of 5'
++
++    with pytest.raises(ValueError) as excinfo:
++        parse_limit('13', 14, 60)
++    assert str(excinfo.value) == '13 is below the minimum of 14'
++
++
++def test_parse_limit_rejects_values_above_the_maximum():
++    with pytest.raises(ValueError) as excinfo:
++        parse_limit('51')
++    assert str(excinfo.value) == '51 is above the maximum of 50'
++
++    with pytest.raises(ValueError) as excinfo:
++        parse_limit('61', 14, 60)
++    assert str(excinfo.value) == '61 is above the maximum of 60'

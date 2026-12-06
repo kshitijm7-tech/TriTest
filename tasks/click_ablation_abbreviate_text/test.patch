@@ -1,0 +1,33 @@
+diff --git a/tests/test_abbreviate_text.py b/tests/test_abbreviate_text.py
+new file mode 100644
+index 0000000..1c5e0dc
+--- /dev/null
++++ b/tests/test_abbreviate_text.py
+@@ -0,0 +1,27 @@
++import pytest
++
++from click.abbreviate_text import abbreviate
++
++
++@pytest.mark.parametrize(
++    ("text", "limit", "expected"),
++    [
++        ('hello', 10, 'hello'),
++        ('hello', 5, 'hello'),
++        ('hello', 3, 'he~'),
++        ('hello', 2, 'h~'),
++        ('hello', 0, ''),
++        ('hello world', 8, 'hello w~'),
++        ('hello world', 6, 'hello~'),
++        ('hello world', 1, '~'),
++        ('', 4, ''),
++    ],
++)
++def test_abbreviate_respects_the_limit(text, limit, expected):
++    assert abbreviate(text, limit) == expected
++
++
++def test_abbreviate_honours_a_custom_suffix():
++    assert abbreviate('hello world', 7, '!!') == 'hello!!'
++    assert abbreviate('hello', 1, '!!') == 'h'
++    assert abbreviate('hello world', 3, '!!') == 'h!!'

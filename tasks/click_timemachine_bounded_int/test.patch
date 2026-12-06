@@ -1,0 +1,39 @@
+diff --git a/tests/test_bounded_int.py b/tests/test_bounded_int.py
+new file mode 100644
+index 0000000..863a38b
+--- /dev/null
++++ b/tests/test_bounded_int.py
+@@ -0,0 +1,33 @@
++import pytest
++
++from click.bounded_int import parse_bounded_int
++
++
++def test_parse_bounded_int_accepts_values_inside_the_range():
++    assert parse_bounded_int('99') == 99
++    assert parse_bounded_int('11', 10, 110) == 11
++
++
++def test_parse_bounded_int_accepts_the_boundaries():
++    assert parse_bounded_int('1') == 1
++    assert parse_bounded_int('100') == 100
++
++
++def test_parse_bounded_int_rejects_values_below_the_minimum():
++    with pytest.raises(ValueError) as excinfo:
++        parse_bounded_int('0')
++    assert str(excinfo.value) == '0 is below the minimum of 1'
++
++    with pytest.raises(ValueError) as excinfo:
++        parse_bounded_int('9', 10, 110)
++    assert str(excinfo.value) == '9 is below the minimum of 10'
++
++
++def test_parse_bounded_int_rejects_values_above_the_maximum():
++    with pytest.raises(ValueError) as excinfo:
++        parse_bounded_int('101')
++    assert str(excinfo.value) == '101 is above the maximum of 100'
++
++    with pytest.raises(ValueError) as excinfo:
++        parse_bounded_int('111', 10, 110)
++    assert str(excinfo.value) == '111 is above the maximum of 110'

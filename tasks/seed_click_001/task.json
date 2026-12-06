@@ -1,0 +1,15 @@
+{
+  "base_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "category": "error_handling_edge_cases",
+  "difficulty": "medium",
+  "leaked_symbols_removed": [
+    "_ELLIPSIS"
+  ],
+  "mode": "ablation",
+  "problem_statement": "### Narrow terminals mangle long help text\n\nclick renders option and command help verbatim, so descriptions that are longer\nthan the terminal wrap mid-sentence and the alignment of the `--help` output\nfalls apart on an 80 column terminal.\n\nAdd a small helper in `src/click/width.py`:\n\n```python\ntruncate_visible(text: str, width: int, ellipsis: str = \"...\") -> str\n```\n\nIt should return `text` unchanged when it already fits in `width` characters.\nOtherwise it should shorten the text so that the result, including the appended\nellipsis, is exactly `width` characters wide. If the ellipsis itself is wider\nthan `width`, return just the first `width` characters of the text.\n\nPlease cover the behavior with tests, including the boundary cases where the\ntext is exactly `width` characters and where the ellipsis does not fit.\n",
+  "repo_name": "pallets/click",
+  "target_files": [
+    "src/click/width.py"
+  ],
+  "task_id": "seed_click_001"
+}

@@ -1,0 +1,15 @@
+diff --git a/src/click/limit_int.py b/src/click/limit_int.py
+index 7a20041..8eaaff5 100644
+--- a/src/click/limit_int.py
++++ b/src/click/limit_int.py
+@@ -6,4 +6,9 @@ _MAXIMUM = 50
+ 
+ def parse_limit(value, minimum=_MINIMUM, maximum=_MAXIMUM):
+     """Return ``value`` as an int, or raise ``ValueError`` outside the range."""
+-    raise NotImplementedError('parse_limit')
++    number = int(value)
++    if number < minimum:
++        raise ValueError(f"{value} is below the minimum of {minimum}")
++    if number > maximum:
++        raise ValueError(f"{value} is above the maximum of {maximum}")
++    return number

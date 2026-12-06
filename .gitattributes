@@ -1,0 +1,8 @@
+# Every text file in this repo is stored and checked out with LF endings so that
+# task patches are byte-identical on Windows, Linux and inside Docker.
+* text=auto eol=lf
+
+# Patches must never be normalised: git apply is byte-sensitive and a stray CR
+# corrupts the files it recreates.
+*.patch -text
+*.diff -text

@@ -1,0 +1,25 @@
+diff --git a/tests/test_retry_policy.py b/tests/test_retry_policy.py
+new file mode 100644
+index 0000000..7f6f7f8
+--- /dev/null
++++ b/tests/test_retry_policy.py
+@@ -0,0 +1,19 @@
++from click.retry_policy import resolve_retries
++
++
++def test_resolve_retries_prefers_the_explicit_value():
++    assert resolve_retries("cli", "env", "cfg") == "cli"
++
++
++def test_resolve_retries_keeps_falsy_values():
++    assert resolve_retries("", "env", "cfg") == ""
++    assert resolve_retries(0, 1, 2) == 0
++
++
++def test_resolve_retries_falls_back_through_the_chain():
++    assert resolve_retries(None, "env", "cfg") == "env"
++    assert resolve_retries(None, None, "cfg") == "cfg"
++
++
++def test_resolve_retries_uses_the_default_last():
++    assert resolve_retries(None, None, None) == 3

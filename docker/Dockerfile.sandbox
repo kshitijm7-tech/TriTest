@@ -1,0 +1,23 @@
+# Hermetic sandbox image for Tri-Mode task verification.
+#
+# Bakes a clean pallets/click checkout plus the test toolchain so every gate
+# runs offline with no install step: docker run --network none.
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PYTHONPATH=/workspace/src
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends git ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+# Pinned source of truth for the repository under test.
+RUN git clone https://github.com/pallets/click.git /opt/repos/click
+
+WORKDIR /opt/repos/click
+RUN pip install -e . pytest pytest-cov hypothesis mutmut
+
+# Verifications mount an ephemeral patched worktree here.
+WORKDIR /workspace

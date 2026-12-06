@@ -1,0 +1,16 @@
+diff --git a/src/click/setting_resolver.py b/src/click/setting_resolver.py
+index 8a59f38..d6a441c 100644
+--- a/src/click/setting_resolver.py
++++ b/src/click/setting_resolver.py
+@@ -5,4 +5,10 @@ _FALLBACK = None
+ 
+ def resolve_setting(cli_value, env_value, config_value, default=_FALLBACK):
+     """Return the first source that is set, falling back to ``default``."""
+-    raise NotImplementedError('resolve_setting')
++    if cli_value is not None:
++        return cli_value
++    if env_value is not None:
++        return env_value
++    if config_value is not None:
++        return config_value
++    return default
